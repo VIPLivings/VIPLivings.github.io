@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Livings | شقق راقية بحي السلام – الذهيبية، الجديدة</title>
+  <meta name="description" content="شقق راقية للبيع بحي السلام – الذهيبية بالجديدة. مساحة 69 م²، الثمن 48 مليون سنتيم (55 مليون ناقص 7 ملايين دعم السكن)، تسليم خلال 3 أشهر." />
+  <link rel="preconnect" href="https://commercial-agent-roan.vercel.app" crossorigin />
+  <link rel="dns-prefetch" href="https://commercial-agent-roan.vercel.app" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand-bg: #F8F6F1;
+      --ink-dark: #0C1424;
+      --gold-primary: #B88A44;
+      --gold-deep: #8F682B;
+      --teal-accent: #0D6E6E;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      background-color: var(--sand-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+    .font-latin {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    .nav-blur {
+      background: rgba(12, 20, 36, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #CAA05E 0%, #9A7132 100%);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #D4AD6E 0%, #A97D3B 100%);
+    }
+    .hero-fallback {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(202, 160, 94, 0.34), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(13, 110, 110, 0.30), transparent 48%),
+        linear-gradient(125deg, #0C1424 0%, #192640 52%, #111D33 100%);
+    }
+    .hero-scrim {
+      background: linear-gradient(110deg, rgba(12, 20, 36, 0.90) 0%, rgba(12, 20, 36, 0.72) 52%, rgba(12, 20, 36, 0.42) 100%);
+    }
+    .elevate {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .elevate:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 36px -14px rgba(12, 20, 36, 0.16);
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Floating Action Dock (AI Agent + WhatsApp + Call side by side) */
+    #floating-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dock-btn {
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 22px rgba(12, 20, 36, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      text-decoration: none;
+    }
+    .dock-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(12, 20, 36, 0.34);
+    }
+    #ai-chat-btn {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #CAA05E 0%, #9A7132 100%);
+    }
+    #wa-float-btn {
+      width: 52px;
+      height: 52px;
+      background: #25D366;
+    }
+    #call-float-btn {
+      width: 52px;
+      height: 52px;
+      background: #0D6E6E;
+    }
+    .online-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22C55E;
+      border: 2px solid #fff;
+    }
+
+    /* AI Commercial Agent Box */
+    #ai-chat-box {
+      display: none;
+      position: fixed;
+      bottom: 88px;
+      right: 16px;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      height: 480px;
+      max-height: calc(100vh - 116px);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(12, 20, 36, 0.26);
+      border: 1px solid rgba(184, 138, 68, 0.28);
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      font-family: 'Cairo', system-ui, sans-serif;
+      direction: rtl;
+    }
+    #ai-chat-header {
+      background: linear-gradient(135deg, #0C1424 0%, #1B2945 100%);
+      color: #fff;
+      padding: 13px 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #B88A44;
+    }
+    #ai-chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #F8F6F1;
+    }
+    .ai-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .ai-msg.user {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #CAA05E 0%, #9A7132 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .ai-msg.bot {
+      align-self: flex-end;
+      background: #fff;
+      color: #0C1424;
+      border: 1px solid #E5DFD3;
+      border-bottom-left-radius: 4px;
+    }
+    .ai-msg.loading-bubble {
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      min-height: 40px;
+    }
+    /* Rotating Spinner Wheel */
+    .ai-spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid #EAE2D3;
+      border-top-color: #B88A44;
+      border-right-color: #0D6E6E;
+      border-radius: 50%;
+      animation: aiWheelSpin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes aiWheelSpin {
+      to { transform: rotate(360deg); }
+    }
+    .ai-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px 4px;
+      background: #fff;
+      border-top: 1px solid #EFEAE0;
+    }
+    .ai-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #F8F6F1;
+      color: #0C1424;
+      border: 1px solid #E2D6C1;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .ai-chip:hover {
+      background: #EFE4CE;
+    }
+    #ai-chat-input-area {
+      display: flex;
+      border-top: 1px solid #EFEAE0;
+      padding: 10px;
+      background: #fff;
+      gap: 8px;
+    }
+    #ai-chat-input {
+      flex: 1;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    #ai-chat-input:focus {
+      border-color: #B88A44;
+    }
+    #ai-chat-send {
+      background: linear-gradient(135deg, #CAA05E 0%, #9A7132 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    #ai-chat-send:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="fixed top-20 left-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation (Original Theme) -->
+  <header class="nav-blur fixed top-0 inset-x-0 z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand Identity -->
+        <a href="#hero" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-xl gold-btn flex items-center justify-center shadow-lg shadow-amber-950/40">
+            <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-latin text-white font-extrabold text-sm sm:text-base tracking-wide">VIP Livings</div>
+            <div class="text-[11px] text-amber-300 font-semibold">العقار الراقي — الجديدة</div>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
+          <a href="#hero" class="hover:text-amber-300 transition">الرئيسية</a>
+          <a href="#rubriques" class="hover:text-amber-300 transition">الشقق</a>
+          <a href="#gallery" class="hover:text-amber-300 transition">الصور</a>
+          <a href="#localisation" class="hover:text-amber-300 transition">الموقع الجغرافي</a>
+          <a href="#reservation" class="hover:text-amber-300 transition">حجز زيارة</a>
+          <a href="#contact" class="hover:text-amber-300 transition">التواصل</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="header-agent-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl gold-btn text-white text-[11px] sm:text-sm font-bold shadow-md transition cursor-pointer whitespace-nowrap shrink-0">
+            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+            <span>محادثة 24 ساعة</span>
+          </button>
+          <button id="mobile-toggle-btn" type="button" aria-label="القائمة" class="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition cursor-pointer">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10">
+        <div class="flex flex-col gap-1.5 text-sm font-semibold text-slate-200">
+          <a href="#hero" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">الرئيسية</a>
+          <a href="#rubriques" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">الشقق والأسعار</a>
+          <a href="#gallery" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">معرض الصور</a>
+          <a href="#localisation" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">الموقع الجغرافي</a>
+          <a href="#reservation" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">حجز زيارة</a>
+          <a href="#contact" class="m-link px-3 py-2 rounded-lg hover:bg-white/10">التواصل</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 min-h-[85vh] flex items-center overflow-hidden hero-fallback">
+    <img
+      src="hero.jpg"
+      alt="إقامة VIP Livings بحي السلام الذهيبية الجديدة"
+      class="absolute inset-0 w-full h-full object-cover"
+      onerror="this.style.display='none'"
+    />
+    <div class="hero-scrim absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-bold mb-6">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>إقامة عائلية راقية — 6 شقق فقط بحي السلام الذهيبية</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-5">
+          شقق راقية للبيع بالجديدة
+          <span class="block text-amber-300 mt-1">48 مليون — ناقص 7 ملايين دعم</span>
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+          عمارة هادئة من طابق أرضي وطابقين بحي السلام – الذهيبية، بمساحة <strong>69 متر مربع</strong> لكل شقة، غرفتان، صالون، سيجور، مطبخ مجهز وحمام، مع تسليم خلال <strong>3 أشهر</strong>.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap items-center gap-3 mb-10">
+          <a href="#reservation" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl gold-btn text-white font-bold text-sm sm:text-base shadow-lg transition">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            <span>حجز موعد زيارة</span>
+          </a>
+          <button type="button" onclick="openAiChat()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-sm sm:text-base backdrop-blur transition cursor-pointer">
+            <i data-lucide="message-circle" class="w-5 h-5 text-amber-300"></i>
+            <span>المستشار العقاري</span>
+          </button>
+          <a href="tel:+212652826520" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-bold text-sm sm:text-base shadow-lg transition">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            <span dir="ltr">06 52 82 65 20</span>
+          </a>
+        </div>
+
+        <!-- Key Project Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/10 backdrop-blur-md border border-amber-300/35 rounded-2xl p-4">
+            <div class="text-amber-300 text-xs font-bold mb-1">الثمن مع الدعم</div>
+            <div class="text-white text-xl sm:text-2xl font-black">48 مليون</div>
+            <div class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-[11px] font-bold">ناقص 7 ملايين دعم</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-amber-300 text-xs font-bold mb-1">المساحة</div>
+            <div class="text-white text-xl sm:text-2xl font-black">69 م²</div>
+            <div class="text-slate-300 text-[11px] mt-1">غرفتان، صالون وسيجور</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-amber-300 text-xs font-bold mb-1">التسبيق</div>
+            <div class="text-white text-xl sm:text-2xl font-black">10 ملايين</div>
+            <div class="text-slate-300 text-[11px] mt-1">لتأكيد حجز الشقة</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-amber-300 text-xs font-bold mb-1">التسليم</div>
+            <div class="text-white text-xl sm:text-2xl font-black">3 أشهر</div>
+            <div class="text-slate-300 text-[11px] mt-1">الأشغال الكبرى مكتملة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apartments & Pricing Section (Original Sand & Gold Theme) -->
+  <section id="rubriques" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3 border border-amber-200">تفاصيل المشروع</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">الشقق والأسعار</h2>
+        <p class="text-slate-600 text-sm sm:text-base">عمارة عائلية راقية تضم 6 شقق فقط لضمان الهدوء والخصوصية في حي السلام – الذهيبية بالجديدة.</p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="bed-double" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">غرفتان للنوم</div>
+          <div class="text-xs text-slate-500 mt-1">تهوية وإضاءة طبيعية</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="sofa" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">صالون واسع</div>
+          <div class="text-xs text-slate-500 mt-1">تشطيب راقٍ وعصري</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="armchair" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">سيجور عائلي</div>
+          <div class="text-xs text-slate-500 mt-1">مساحة جلوس مريحة</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">مطبخ مجهز</div>
+          <div class="text-xs text-slate-500 mt-1">تجهيزات وخزائن عصرية</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="bath" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">حمام عصري</div>
+          <div class="text-xs text-slate-500 mt-1">تجهيزات صحية ممتازة</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/90 text-center elevate">
+          <div class="w-11 h-11 mx-auto rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div class="font-bold text-slate-900 text-sm">6 شقق فقط</div>
+          <div class="text-xs text-slate-500 mt-1">شقتان في كل طابق</div>
+        </div>
+      </div>
+
+      <!-- Pricing Cards (Light Luxury Sand & Gold Theme) -->
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- With Support -->
+        <div class="bg-white text-slate-900 rounded-3xl p-7 sm:p-8 border-2 border-amber-500 shadow-lg relative overflow-hidden elevate">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+              <i data-lucide="badge-check" class="w-4 h-4 text-amber-700"></i>
+              <span>مؤهلة لدعم السكن المباشر</span>
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              ناقص 7 ملايين دعم
+            </span>
+          </div>
+
+          <h3 class="text-xl font-extrabold text-slate-900 mb-2">الثمن مع دعم السكن</h3>
+
+          <div class="flex flex-wrap items-baseline gap-2.5 my-3">
+            <span class="text-4xl sm:text-5xl font-black text-amber-700">48</span>
+            <span class="text-lg font-extrabold text-slate-800">مليون سنتيم</span>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold">
+              − 7 ملايين دعم السكن
+            </span>
+          </div>
+
+          <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 mb-5 text-xs sm:text-sm font-bold text-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span>الثمن الأصلي: <strong class="text-slate-900">55 مليون</strong></span>
+            <span class="text-amber-700">− 7 ملايين دعم</span>
+            <span class="text-teal-800">= 48 مليون صافية</span>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-700 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i><span>المساحة: 69 متر مربع صافية وعملية</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i><span>التسبيق عند الحجز: 10 ملايين سنتيم</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i><span>موعد التسليم: خلال 3 أشهر</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i><span>مواكبة كاملة في ملف دعم السكن</span></li>
+          </ul>
+          <a href="#reservation" class="block w-full text-center py-3.5 rounded-xl gold-btn text-white font-bold text-sm shadow-md transition">
+            احجز زيارتك الآن
+          </a>
+        </div>
+
+        <!-- Without Support -->
+        <div class="bg-white text-slate-900 rounded-3xl p-7 sm:p-8 border border-stone-200 shadow-sm elevate flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-slate-700 text-xs font-bold mb-4">
+              <i data-lucide="home" class="w-4 h-4 text-teal-700"></i>
+              <span>شراء مباشر بدون شروط الدعم</span>
+            </div>
+            <h3 class="text-xl font-extrabold mb-2">الثمن بدون دعم السكن</h3>
+            <div class="flex items-baseline gap-2 my-3">
+              <span class="text-4xl sm:text-5xl font-black text-slate-900">55</span>
+              <span class="text-lg font-bold text-slate-600">مليون سنتيم</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-6">مناسب للاستثمار العقاري أو السكن الثانوي أو لمن لا تنطبق عليه شروط برنامج الدعم المباشر.</p>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-7">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-700 shrink-0"></i><span>نفس المساحة: 69 متر مربع بتشطيب ممتاز</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-700 shrink-0"></i><span>التسبيق عند الحجز: 10 ملايين سنتيم</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-700 shrink-0"></i><span>إجراءات سريعة ومباشرة لدى الموثق</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-700 shrink-0"></i><span>تسليم خلال 3 أشهر بحي السلام – الذهيبية</span></li>
+            </ul>
+          </div>
+          <a href="#reservation" class="block w-full text-center py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            طلب معاينة الشقة
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="py-16 sm:py-20 bg-white border-y border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3 border border-amber-200">معرض الصور</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900">صور الإقامة والتشطيبات</h2>
+        </div>
+        <p class="text-slate-500 text-sm">اضغط على أي صورة لتكبيرها ومعاينة التفاصيل.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Photo 1 -->
+        <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-slate-900 aspect-[4/3] cursor-pointer elevate" onclick="openLightbox('1.jpg', 'الواجهة الخارجية للإقامة')">
+          <img src="1.jpg" alt="الواجهة الخارجية للإقامة" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this)" />
+          <div class="fallback-placeholder hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950/80 text-white">
+            <i data-lucide="building" class="w-10 h-10 text-amber-300 mb-2"></i>
+            <span class="font-bold text-sm">الواجهة الخارجية</span>
+            <span class="text-[11px] text-slate-300 mt-1">ارفع الصورة باسم 1.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-4">
+            <div class="text-white font-bold text-sm">الواجهة الخارجية للإقامة</div>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-slate-900 aspect-[4/3] cursor-pointer elevate" onclick="openLightbox('2.jpg', 'الصالون والسيجور')">
+          <img src="2.jpg" alt="الصالون والسيجور" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this)" />
+          <div class="fallback-placeholder hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950/80 text-white">
+            <i data-lucide="sofa" class="w-10 h-10 text-amber-300 mb-2"></i>
+            <span class="font-bold text-sm">الصالون والسيجور</span>
+            <span class="text-[11px] text-slate-300 mt-1">ارفع الصورة باسم 2.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-4">
+            <div class="text-white font-bold text-sm">الصالون والسيجور</div>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-slate-900 aspect-[4/3] cursor-pointer elevate" onclick="openLightbox('3.jpg', 'المطبخ المجهز')">
+          <img src="3.jpg" alt="المطبخ المجهز" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this)" />
+          <div class="fallback-placeholder hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900/70 text-white">
+            <i data-lucide="utensils" class="w-10 h-10 text-amber-300 mb-2"></i>
+            <span class="font-bold text-sm">المطبخ المجهز</span>
+            <span class="text-[11px] text-slate-300 mt-1">ارفع الصورة باسم 3.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-4">
+            <div class="text-white font-bold text-sm">المطبخ المجهز</div>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-slate-900 aspect-[4/3] cursor-pointer elevate" onclick="openLightbox('4.jpg', 'غرف النوم والحمام')">
+          <img src="4.jpg" alt="غرف النوم والحمام" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this)" />
+          <div class="fallback-placeholder hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white">
+            <i data-lucide="bed-double" class="w-10 h-10 text-amber-300 mb-2"></i>
+            <span class="font-bold text-sm">غرف النوم والحمام</span>
+            <span class="text-[11px] text-slate-300 mt-1">ارفع الصورة باسم 4.jpg</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-4">
+            <div class="text-white font-bold text-sm">غرف النوم والحمام</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="إغلاق" class="absolute -top-12 left-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl bg-slate-900" />
+      <div id="lightbox-caption" class="text-center text-white font-bold text-sm sm:text-base mt-3"></div>
+    </div>
+  </div>
+
+  <!-- Exact Geographic Location Section (VIP LIVING on Google Maps) -->
+  <section id="localisation" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold border border-teal-200">الموقع الجغرافي</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900">VIP LIVING — حي السلام الذهيبية</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            موقع دقيق ومضبوط على خرائط غوغل باسم <strong class="font-latin text-slate-900">VIP LIVING</strong> في حي السلام – الذهيبية بمدينة الجديدة، قريب من المرافق الأساسية وسهل الولوج.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-stone-200/90">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">العنوان على خرائط غوغل</div>
+                <div class="text-xs text-slate-600">VIP LIVING — حي السلام الذهيبية، الجديدة (6F9W+VWM)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-stone-200/90">
+              <i data-lucide="shield-check" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-bold text-slate-900 text-sm">محيط عائلي ومرافق قريبة</div>
+                <div class="text-xs text-slate-600">قريب من المدارس، المساجد، المتاجر ووسائل النقل</div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://maps.app.goo.gl/4PoH8rXXqKbWupbt7?g_st=ic"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl gold-btn text-white font-bold text-sm shadow-lg transition"
+          >
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            <span>فتح موقع VIP LIVING في خرائط غوغل</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl overflow-hidden border-2 border-amber-500/35 shadow-lg bg-white h-[360px] sm:h-[430px]">
+            <iframe
+              title="موقع VIP LIVING في خرائط غوغل — حي السلام الذهيبية الجديدة"
+              src="https://maps.google.com/maps?q=VIP+LIVING,+6F9W%2BVWM,+El+Jadida&t=&z=17&ie=UTF8&iwloc=B&output=embed&hl=ar"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Reservation Section (Original Light Sand Theme) -->
+  <section id="reservation" class="py-16 sm:py-24 bg-white border-t border-stone-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3 border border-amber-200">زيارة ميدانية</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">احجز موعد زيارة الشقة</h2>
+        <p class="text-slate-600 text-sm sm:text-base">الزيارات متاحة طيلة الأسبوع وخصوصاً يومي السبت والأحد. املأ الاستمارة لتأكيد الموعد مباشرة عبر واتساب.</p>
+      </div>
+
+      <form id="visit-form" class="bg-[#F8F6F1] text-slate-900 rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-lg space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="v-name" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم الكامل</label>
+            <input id="v-name" type="text" required placeholder="مثال: أحمد العلمي" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white focus:border-amber-600 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label for="v-phone" class="block text-sm font-bold text-slate-700 mb-1.5">رقم الهاتف أو واتساب</label>
+            <input id="v-phone" type="tel" required placeholder="06XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white focus:border-amber-600 focus:outline-none text-sm" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div>
+            <label for="v-day" class="block text-sm font-bold text-slate-700 mb-1.5">اليوم المفضل</label>
+            <select id="v-day" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-600 focus:outline-none text-sm bg-white">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="يوم آخر من الأسبوع">يوم آخر من الأسبوع</option>
+            </select>
+          </div>
+          <div>
+            <label for="v-time" class="block text-sm font-bold text-slate-700 mb-1.5">التوقيت المناسب</label>
+            <select id="v-time" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-600 focus:outline-none text-sm bg-white">
+              <option value="الفترة الصباحية (10:00 - 13:00)">الصباح (10:00 - 13:00)</option>
+              <option value="فترة بعد الزوال (14:30 - 18:30)">بعد الزوال (14:30 - 18:30)</option>
+            </select>
+          </div>
+          <div>
+            <label for="v-plan" class="block text-sm font-bold text-slate-700 mb-1.5">صيغة الشراء</label>
+            <select id="v-plan" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-600 focus:outline-none text-sm bg-white">
+              <option value="48 مليون سنتيم (ناقص 7 ملايين دعم السكن)">48 مليون (ناقص 7 ملايين دعم)</option>
+              <option value="55 مليون سنتيم (بدون دعم السكن)">55 مليون (بدون دعم)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl gold-btn text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          <span>تأكيد حجز الزيارة عبر واتساب</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-[#0C1424] text-slate-300 py-14 pb-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl gold-btn flex items-center justify-center">
+              <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="font-latin text-white font-extrabold text-base">VIP Livings</div>
+              <div class="text-xs text-amber-300 font-semibold">العقار الراقي — الجديدة</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            مشاريع سكنية عالية الجودة في مدينة الجديدة، بتصميم عصري ومواقع استراتيجية تلبي تطلعات العائلات والمستثمرين.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-base mb-4">معلومات التواصل المباشر</h4>
+          <div class="space-y-3 text-sm">
+            <a href="tel:+212652826520" class="flex items-center gap-2.5 hover:text-amber-300 transition">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
+              <span dir="ltr">+212 652 826 520</span>
+              <span class="text-xs text-emerald-400">(هاتف وواتساب)</span>
+            </a>
+            <a href="tel:+212669560515" class="flex items-center gap-2.5 hover:text-amber-300 transition">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
+              <span dir="ltr">+212 669 560 515</span>
+            </a>
+            <a href="https://maps.app.goo.gl/4PoH8rXXqKbWupbt7?g_st=ic" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-amber-300 transition">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+              <span>VIP LIVING — حي السلام الذهيبية، الجديدة</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-base mb-4">روابط سريعة</h4>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <a href="#hero" class="hover:text-amber-300 transition">الرئيسية</a>
+            <a href="#rubriques" class="hover:text-amber-300 transition">الشقق والأسعار</a>
+            <a href="#gallery" class="hover:text-amber-300 transition">معرض الصور</a>
+            <a href="#localisation" class="hover:text-amber-300 transition">الموقع الجغرافي</a>
+            <a href="#reservation" class="hover:text-amber-300 transition">حجز زيارة</a>
+            <button type="button" onclick="openAiChat()" class="text-right hover:text-amber-300 transition cursor-pointer">المستشار العقاري</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 text-center text-xs text-slate-500">
+        جميع الحقوق محفوظة © <span id="year-now">2026</span> VIP Livings — الجديدة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Dock: AI Commercial Agent + WhatsApp + Direct Call side by side -->
+  <div id="floating-dock" aria-label="أزرار التواصل السريع">
+    <button id="ai-chat-btn" type="button" class="dock-btn" aria-label="المستشار العقاري" title="المستشار العقاري">
+      <span class="online-dot"></span>
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </button>
+
+    <a
+      id="wa-float-btn"
+      class="dock-btn"
+      href="https://wa.me/212652826520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%B4%D9%82%D9%82%20VIP%20Livings"
+      target="_blank"
+      rel="noopener"
+      aria-label="واتساب"
+      title="واتساب مباشر"
+    >
+      <svg viewBox="0 0 32 32" class="w-6 h-6 fill-current" aria-hidden="true">
+        <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.5L3 29l6.69-1.75A12.94 12.94 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm0 23.62c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.04 1.06-3.87-.27-.42a10.58 10.58 0 0 1-1.64-5.57c0-5.85 4.76-10.61 10.62-10.61 2.84 0 5.5 1.1 7.5 3.11a10.54 10.54 0 0 1 3.11 7.5c0 5.86-4.76 10.62-10.3 10.62zm5.82-7.95c-.32-.16-1.88-.93-2.18-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+      </svg>
+    </a>
+
+    <a
+      id="call-float-btn"
+      class="dock-btn"
+      href="tel:+212652826520"
+      aria-label="اتصال هاتفي مباشر"
+      title="اتصال مباشر"
+    >
+      <i data-lucide="phone-call" class="w-6 h-6"></i>
+    </a>
+  </div>
+
+  <!-- AI Commercial Agent Chat Window -->
+  <div id="ai-chat-box" role="dialog" aria-label="المستشار العقاري">
+    <div id="ai-chat-header">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+        <span>المستشار العقاري — 24/7</span>
+      </div>
+      <span id="ai-chat-close" style="cursor:pointer; padding:2px 6px;">✕</span>
+    </div>
+
+    <div id="ai-chat-messages" class="thin-scroll">
+      <div class="ai-msg bot">السلام عليكم! مرحبا بيك فـ VIP Livings، كيفاش نقدر نعاونك اليوم بخصوص شقق حي السلام – الذهيبية؟</div>
+    </div>
+
+    <div class="ai-quick-row">
+      <button type="button" class="ai-chip" onclick="sendQuickQuestion('شحال الثمن مع الدعم؟')">الثمن والدعم</button>
+      <button type="button" class="ai-chip" onclick="sendQuickQuestion('فين جا الموقع بالضبط؟')">الموقع</button>
+      <button type="button" class="ai-chip" onclick="sendQuickQuestion('شحال المساحة والتقسيم؟')">المساحة</button>
+      <button type="button" class="ai-chip" onclick="sendQuickQuestion('بغيت نحجز زيارة للسبت أو الأحد')">حجز زيارة</button>
+    </div>
+
+    <div id="ai-chat-input-area">
+      <input id="ai-chat-input" type="text" placeholder="اكتب رسالتك هنا..." />
+      <button id="ai-chat-send" type="button">إرسال</button>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+    document.getElementById("year-now").textContent = new Date().getFullYear();
+
+    // Mobile Navigation Drawer
+    const mobileToggleBtn = document.getElementById("mobile-toggle-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    mobileToggleBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".m-link").forEach((link) => {
+      link.addEventListener("click", () => mobileNav.classList.add("hidden"));
+    });
+
+    // Toast notification helper
+    function showToast(msg) {
+      const stack = document.getElementById("toast-stack");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-amber-400/40";
+      toast.textContent = msg;
+      stack.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // Gallery Fallback & Lightbox
+    function handleImgFallback(imgEl) {
+      imgEl.style.display = "none";
+      const placeholder = imgEl.parentElement.querySelector(".fallback-placeholder");
+      if (placeholder) placeholder.classList.remove("hidden");
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById("lightbox-modal");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      img.onerror = () => {
+        closeLightbox();
+        showToast("الصورة " + src + " غير مرفوعة بعد في المشروع.");
+      };
+      modal.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.add("hidden");
+    }
+
+    // Visit Reservation Form -> WhatsApp
+    document.getElementById("visit-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("v-name").value.trim();
+      const phone = document.getElementById("v-phone").value.trim();
+      const day = document.getElementById("v-day").value;
+      const time = document.getElementById("v-time").value;
+      const plan = document.getElementById("v-plan").value;
+
+      if (!name || !phone) {
+        showToast("المرجو إدخال الاسم ورقم الهاتف.");
+        return;
+      }
+
+      const text =
+        "السلام عليكم، بغيت نحجز زيارة لشقق حي السلام - الذهيبية (VIP Livings):\n" +
+        "- الاسم: " + name + "\n" +
+        "- الهاتف: " + phone + "\n" +
+        "- اليوم المفضل: " + day + "\n" +
+        "- التوقيت: " + time + "\n" +
+        "- الصيغة: " + plan;
+
+      showToast("جاري فتح واتساب لتأكيد موعد الزيارة...");
+      const url = "https://wa.me/212652826520?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+    });
+
+    // AI Commercial Agent Logic (Optimized for Speed + Spinner Wheel)
+    const API_BASE = "https://commercial-agent-roan.vercel.app";
+    const API_URL = API_BASE + "/chat";
+
+    // Pre-warm Vercel serverless container in background to cut cold-start delay
+    function warmUpAgent() {
+      fetch(API_BASE + "/", { method: "GET", mode: "no-cors", cache: "no-store" }).catch(() => {});
+    }
+    warmUpAgent();
+
+    let sessionId = localStorage.getItem("agent_session_id");
+    if (!sessionId) {
+      sessionId = "vis_" + Math.random().toString(36).substring(2, 12);
+      localStorage.setItem("agent_session_id", sessionId);
+    }
+
+    const chatBtn = document.getElementById("ai-chat-btn");
+    const headerAgentBtn = document.getElementById("header-agent-btn");
+    const chatBox = document.getElementById("ai-chat-box");
+    const closeBtn = document.getElementById("ai-chat-close");
+    const messagesDiv = document.getElementById("ai-chat-messages");
+    const inputEl = document.getElementById("ai-chat-input");
+    const sendBtn = document.getElementById("ai-chat-send");
+
+    function openAiChat() {
+      warmUpAgent();
+      chatBox.style.display = "flex";
+      setTimeout(() => inputEl.focus(), 100);
+    }
+
+    function toggleAiChat() {
+      if (chatBox.style.display === "flex") {
+        chatBox.style.display = "none";
+      } else {
+        openAiChat();
+      }
+    }
+
+    chatBtn.onclick = toggleAiChat;
+    headerAgentBtn.onclick = openAiChat;
+    closeBtn.onclick = () => {
+      chatBox.style.display = "none";
+    };
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = "ai-msg " + sender;
+      div.textContent = text;
+      messagesDiv.appendChild(div);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      return div;
+    }
+
+    function addSpinnerBubble() {
+      const div = document.createElement("div");
+      div.className = "ai-msg bot loading-bubble";
+      div.setAttribute("aria-label", "جاري التحميل");
+      const spinner = document.createElement("span");
+      spinner.className = "ai-spinner";
+      div.appendChild(spinner);
+      messagesDiv.appendChild(div);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      return div;
+    }
+
+    function getFastFallbackReply(msg) {
+      const q = msg.toLowerCase();
+      const parts = [];
+      if (q.includes("فين") || q.includes("موقع") || q.includes("بلاص") || q.includes("العنوان") || q.includes("خريط") || q.includes("maps")) {
+        parts.push("المشروع كاين فحي السلام – الذهيبية بالجديدة (VIP LIVING). رابط الموقع فخرائط غوغل: https://maps.app.goo.gl/4PoH8rXXqKbWupbt7?g_st=ic");
+      }
+      if (q.includes("ثمن") || q.includes("بشحال") || q.includes("شحال") || q.includes("دعم") || q.includes("سعر") || q.includes("تسبيق")) {
+        parts.push("الثمن هو 48 مليون سنتيم (55 مليون ناقص 7 ملايين دعم السكن)، وبدون دعم 55 مليون، مع تسبيق 10 ملايين لتأكيد الحجز.");
+      }
+      if (q.includes("مساح") || q.includes("متر") || q.includes("تقسيم") || q.includes("غرف") || q.includes("شقق")) {
+        parts.push("المساحة 69 متر مربع: جوج غرف نوم، صالون، سيجور، مطبخ مجهز وحمام، فعمارة عائلية فيها 6 شقق فقط.");
+      }
+      if (q.includes("تسليم") || q.includes("واجد") || q.includes("فوقاش") || q.includes("متى")) {
+        parts.push("التسليم خلال 3 أشهر إن شاء الله، والأشغال الكبرى مكتملة.");
+      }
+      if (q.includes("زيار") || q.includes("نشوف") || q.includes("موعد") || q.includes("السبت") || q.includes("الأحد") || q.includes("visite")) {
+        parts.push("مرحبا بيك للزيارة يوم السبت أو الأحد! صيفط ليا غير الاسم ورقم الهاتف ديالك ولا دوز نيشان للواتساب على 0652826520 باش نأكدو الموعد.");
+      }
+      if (parts.length > 0) {
+        if (!q.includes("زيار") && !q.includes("السبت") && !q.includes("الأحد")) {
+          parts.push("واش يناسبك تجي تشوف الشقة نهار السبت ولا الأحد؟");
+        }
+        return parts.join("\n");
+      }
+      return "شقق VIP Livings فحي السلام – الذهيبية بالجديدة (69 م²، الثمن 48 مليون ناقص 7 ملايين دعم، التسليم خلال 3 أشهر). واش بغيتي نحجزو ليك زيارة نهار السبت ولا الأحد؟ ولا تواصل معنا مباشرة فواتساب: 0652826520";
+    }
+
+    async function sendMessage(customText) {
+      const text = (typeof customText === "string" ? customText : inputEl.value).trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      if (typeof customText !== "string") inputEl.value = "";
+      sendBtn.disabled = true;
+
+      const loadingEl = addSpinnerBubble();
+
+      // Timeout controller so visitors never wait too long
+      const controller = new AbortController();
+      const timeoutMs = typeof customText === "string" ? 4000 : 6500;
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, session_id: sessionId }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("Server error");
+        const data = await res.json();
+        loadingEl.className = "ai-msg bot";
+        loadingEl.textContent = data.reply || getFastFallbackReply(text);
+      } catch (err) {
+        clearTimeout(timer);
+        loadingEl.className = "ai-msg bot";
+        loadingEl.textContent = getFastFallbackReply(text);
+        // Silent background sync if aborted on cold start
+        fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, session_id: sessionId }),
+          keepalive: true
+        }).catch(() => {});
+      } finally {
+        sendBtn.disabled = false;
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }
+    }
+
+    function sendQuickQuestion(q) {
+      sendMessage(q);
+    }
+
+    sendBtn.onclick = () => sendMessage();
+    inputEl.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
